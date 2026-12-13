@@ -1,7 +1,7 @@
 # 第一交響樂團｜公會紀念網站
 
 《瑪奇 M》與《瑪奇》（PC）公會「第一交響樂團」的紀念網站。
-網址：<https://bubblesdream.github.io/first-symphony/>
+網址：<https://mabi1st.pages.dev/>（舊站備援：<https://bubblesdream.github.io/first-symphony/>）
 
 純 HTML／CSS／原生 JavaScript／JSON，不需要安裝任何東西、也沒有建置步驟。
 
@@ -149,7 +149,9 @@ python3 -m http.server 8000
 
 注意：發布到網路的試算表任何人都看得到，只放可以公開的資訊（遊戲暱稱、截圖網址、影片網址），不要放真實姓名或聯絡方式。
 
-## 部署（GitHub Pages）
+## 部署
+
+正式站部署在 Cloudflare Pages（<https://mabi1st.pages.dev/>），push 或合併到 `main` 後自動部署；GitHub Pages 為備援，設定如下。
 
 1. Settings → Pages → Source 選「Deploy from a branch」。
 2. Branch 選 `main`、資料夾選 `/ (root)`，儲存。
