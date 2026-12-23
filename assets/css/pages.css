@@ -1548,3 +1548,10 @@ html.castle-gaming body {
   font-size: var(--fs-sm);
   color: var(--c-ink-soft);
 }
+
+/* 首頁「關於」：index.html 的靜態文字，程式跑完後留在卡片下方 */
+.home-about {
+  margin: var(--sp-7) 0 0;
+  max-width: var(--measure);
+  color: var(--c-ink-soft);
+}
