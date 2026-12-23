@@ -1555,3 +1555,25 @@ html.castle-gaming body {
   max-width: var(--measure);
   color: var(--c-ink-soft);
 }
+
+/* ========== 寫台詞（lines.html） ========== */
+.lines {
+  max-width: 44rem;
+}
+
+.lines__list {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.lines__preview {
+  position: relative;
+  padding: var(--sp-4) var(--sp-3);
+  border-radius: var(--radius);
+  background: var(--c-castle-floor);
+}
+
+/* 對話框在城堡裡是蓋在畫面上；這裡改成一般排版 */
+.lines__dialog {
+  position: static;
+}

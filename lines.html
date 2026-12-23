@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>寫台詞：城堡角色的話｜第一交響樂團</title>
+  <meta name="description" content="寫下你在虛擬公會城堡裡和訪客聊天時會說的話，可以指定房間，複製結果交給管理員。">
+
+  <link rel="canonical" href="https://mabi1st.pages.dev/lines">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="第一交響樂團">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="寫台詞：城堡角色的話｜第一交響樂團">
+  <meta property="og:description" content="寫下你在虛擬公會城堡裡和訪客聊天時會說的話，可以指定房間，複製結果交給管理員。">
+  <meta property="og:url" content="https://mabi1st.pages.dev/lines">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="寫台詞：城堡角色的話｜第一交響樂團">
+  <meta name="twitter:description" content="寫下你在虛擬公會城堡裡和訪客聊天時會說的話，可以指定房間，複製結果交給管理員。">
+  <link rel="icon" href="assets/images/icons/lyre.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&amp;family=Noto+Serif+TC:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script type="module" src="assets/js/pages/lines.js"></script>
+</head>
+<body data-page="lines">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header id="site-header" class="site-header"></header>
+  <main id="main" class="page page--lines" tabindex="-1">
+    <div class="page-head">
+      <h1 class="page-title"><span class="tape">寫台詞</span></h1>
+      <p class="page-lead">寫下你在<a href="hall.html">虛擬公會城堡</a>裡和訪客聊天時會說的話。寫好後按「複製」，貼到公會群組給管理員就完成了。外觀可以到<a href="doll.html">捏娃娃</a>捏。</p>
+    </div>
+
+    <p class="status" id="lines-status">載入中…</p>
+
+    <form class="doll__form lines" id="lines-form" autocomplete="off" hidden>
+      <fieldset class="doll-group">
+        <legend>誰說的</legend>
+        <div class="doll-field">
+          <label class="doll-field__label" for="lines-member">遊戲暱稱</label>
+          <select id="lines-member"></select>
+          <p class="doll-field__hint">選「所有人都可能說」，台詞會出現在任何成員身上。</p>
+        </div>
+        <div class="doll-field" id="lines-newname-field" hidden>
+          <label class="doll-field__label" for="lines-newname">名單上沒有你的話，寫在這裡</label>
+          <input type="text" id="lines-newname" maxlength="20">
+        </div>
+      </fieldset>
+
+      <fieldset class="doll-group">
+        <legend>台詞</legend>
+        <p class="doll-field__hint">一句最多 40 字，最多 10 句。可以指定只在某個房間說，不指定就是任何房間都可能說。</p>
+        <div class="lines__list" id="lines-list"></div>
+        <div class="doll__actions">
+          <button type="button" class="btn" id="lines-add">再加一句</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="doll-group">
+        <legend>預覽</legend>
+        <p class="doll-field__hint">在城堡裡和你說話時，對話框會長這樣（點一下看下一句）。</p>
+        <div class="lines__preview">
+          <div class="castle-dialog lines__dialog" id="lines-preview" tabindex="0" role="button" aria-label="預覽下一句">
+            <div class="castle-dialog__head"><p class="castle-dialog__name" id="lines-preview-name"></p><span class="castle-dialog__role" id="lines-preview-room"></span></div>
+            <p class="castle-dialog__text" id="lines-preview-text"></p>
+            <p class="castle-dialog__hint" id="lines-preview-hint"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="doll-group">
+        <legend>完成</legend>
+        <p class="doll-field__hint">下面這段文字就是你的台詞。按「複製」，貼到公會群組給管理員。</p>
+        <textarea class="doll__output" id="lines-output" rows="8" readonly aria-label="台詞資料"></textarea>
+        <div class="doll__actions">
+          <button type="button" class="btn" id="lines-copy">複製</button>
+          <span class="doll__copied" id="lines-copied" role="status"></span>
+        </div>
+      </fieldset>
+    </form>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
