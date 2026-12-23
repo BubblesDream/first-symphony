@@ -1,6 +1,6 @@
 import { initLayout } from '../layout.js';
 import { loadSite, loadTable, loadGallery, memberAvatar, bannerImage, storyImage } from '../data.js';
-import { el, img, clear, dateKey, formatDate } from '../render.js';
+import { el, img, dateKey, formatDate } from '../render.js';
 import { tapeTitle, polaroid, handNote, videoCard, errorBox, demoBadge, pendingNote } from '../ui.js';
 import { PLACEHOLDERS } from '../validate.js';
 
@@ -90,8 +90,8 @@ async function main() {
       handNote(site.banner_note, 'hero__note'),
     );
 
+    // h1 已寫在 index.html 的靜態內容裡，這裡不再另外產生一個
     const intro = el('div', { className: 'home-intro' },
-      el('h1', { className: 'visually-hidden', text: site.guild_name || '第一交響樂團' }),
       site.intro ? el('p', { className: 'home-intro__text', text: site.intro }) : null,
     );
 
@@ -142,12 +142,23 @@ async function main() {
     });
 
     const memories = featuredSection(gallery, site);
-    clear(root).append(
-      ...[hero, intro, memories, el('div', { className: 'home-grid' }, story, memberCard, videoSection)].filter(Boolean),
-    );
+    const parts = [hero, intro, memories, el('div', { className: 'home-grid' }, story, memberCard, videoSection)].filter(Boolean);
+
+    // 保留 index.html 裡的靜態文字（給搜尋引擎看），只把卡片插在 h1 後面，不再清空整個首頁。
+    // h1 外觀維持原本的樣子（只給讀屏器和搜尋引擎看）；靜態段落留在卡片下方當「關於」區塊。
+    const heading = root.querySelector('h1');
+    if (heading) {
+      heading.classList.add('visually-hidden');
+      heading.after(...parts);
+    } else {
+      root.prepend(...parts);
+    }
+    root.querySelector('.status')?.remove();
   } catch (error) {
     console.warn(error);
-    clear(root).append(errorBox());
+    const status = root.querySelector('.status');
+    if (status) status.replaceWith(errorBox());
+    else root.append(errorBox());
   }
 }
 
