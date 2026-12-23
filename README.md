@@ -117,6 +117,7 @@ python3 -m http.server 8000
 ### 虛擬公會城堡 `data/castle_looks.json`、`data/castle_lines.json`
 
 - 外觀：一位成員一列，`member_id` 對應成員 id；顏色填 `#rrggbb`（`hair` 髮色、`outfit` 衣服、`skin` 膚色、`accent` 配件色），`mark` 可填 `none`、`hat`、`ribbon`、`glasses`、`cape`。沒有填的成員會依 id 自動配色。
+- 投稿：成員可在 `doll.html`（捏娃娃）捏外觀、在 `lines.html`（寫台詞）寫台詞，兩頁都輸出一段 JSON，管理員貼進對應的資料表（台詞的 `id` 由管理員補上）。
 - 台詞：`member_id` 空白＝所有人都可能說；`room` 填 `hall` 或 `music` 表示只在那個房間說。聊天時會先挑本人的台詞，不夠再補通用台詞，一次 1～3 句。
 - 測試：`hall.html?seed=1` 固定抽選結果，`?debug=1` 顯示不能走的格子、演出點與 NPC 狀態。
 - 房間地圖與演出點在 `assets/js/castle/rooms/`。
