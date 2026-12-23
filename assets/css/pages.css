@@ -1556,16 +1556,6 @@ html.castle-gaming body {
   color: var(--c-ink-soft);
 }
 
-<<<<<<< HEAD
-/* 拍合照（城堡頁）：一般版面放在「全螢幕遊玩」旁邊；遊戲模式放在操作列 */
-.castle__controls .castle__photo {
-  margin-left: auto;
-}
-
-.castle-bar__photo {
-  flex: 0 0 auto;
-  min-height: 3rem;
-=======
 /* ========== 寫台詞（lines.html） ========== */
 .lines {
   max-width: 44rem;
@@ -1586,5 +1576,14 @@ html.castle-gaming body {
 /* 對話框在城堡裡是蓋在畫面上；這裡改成一般排版 */
 .lines__dialog {
   position: static;
->>>>>>> origin/main
+}
+
+/* 拍合照（城堡頁）：一般版面放在「全螢幕遊玩」旁邊；遊戲模式放在操作列 */
+.castle__controls .castle__photo {
+  margin-left: auto;
+}
+
+.castle-bar__photo {
+  flex: 0 0 auto;
+  min-height: 3rem;
 }
