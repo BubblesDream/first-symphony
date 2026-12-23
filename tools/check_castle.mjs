@@ -61,7 +61,16 @@ for (const [id, room] of Object.entries(ROOMS)) {
 for (const id of OPEN_ROOMS) if (!ROOMS[id]) fail(`OPEN_ROOMS 裡的 ${id} 沒有房間定義`);
 
 // 合奏曲目與座位共用同一份聲部數，檔案必須齊全。
-const { ENSEMBLE_SONGS, SONGS } = await load('assets/js/castle/music.js');
+const { ENSEMBLE_SONGS, SONGS, SONG_LIST, parseSongList } = await load('assets/js/castle/music.js');
+// 歌單 songs.json：格式對的那幾首換掉內建曲目，和網頁讀法相同
+try {
+  const parsed = parseSongList(JSON.parse(readFileSync(at(SONG_LIST), 'utf8')));
+  for (const p of parsed.problems) fail(`歌單 ${SONG_LIST}：${p}`);
+  if (parsed.songs.length) SONGS.splice(0, SONGS.length, ...parsed.songs);
+  if (parsed.ensemble.length) ENSEMBLE_SONGS.splice(0, ENSEMBLE_SONGS.length, ...parsed.ensemble);
+} catch (error) {
+  fail(`歌單 ${SONG_LIST} 讀不到或不是 JSON：${error.message}`);
+}
 const { propFor } = await load('assets/js/castle/props.js');
 for (const song of SONGS) if (!existsSync(at(song.src))) fail(`公會歌「${song.title}」的 src 音檔 ${song.src} 不存在`);
 for (const room of Object.values(ROOMS).filter((r) => r.ensemble)) {

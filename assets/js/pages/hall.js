@@ -3,12 +3,13 @@
 //   ?hour=21 假裝現在是幾點（測試時間氛圍）、?date=2026-12-25 假裝今天是幾號（測試節日裝飾）
 import { initLayout } from '../layout.js';
 import { loadTable } from '../data.js';
-import { createMusicPlayer } from '../castle/music.js';
+import { createMusicPlayer, loadSongList } from '../castle/music.js';
 import { parseTestDate } from '../castle/festival.js';
 
 initLayout();
-// 公會歌和遊戲各自獨立：遊戲載入失敗也能聽歌
-createMusicPlayer(document.getElementById('castle-music'));
+// 公會歌和遊戲各自獨立：遊戲載入失敗也能聽歌。先讀歌單（assets/audio/castle/songs.json），讀不到就用內建的。
+const songsReady = loadSongList();
+songsReady.then(() => createMusicPlayer(document.getElementById('castle-music')));
 
 const stage = document.getElementById('castle-stage');
 const loading = document.getElementById('castle-loading');
@@ -57,6 +58,7 @@ async function main() {
     return;
   }
 
+  await songsReady; // 合奏曲目要在遊戲開始前讀好
   const params = new URLSearchParams(location.search);
   const num = (key) => (params.has(key) && /^\d+$/.test(params.get(key)) ? Number(params.get(key)) : undefined);
   loading.hidden = true;
