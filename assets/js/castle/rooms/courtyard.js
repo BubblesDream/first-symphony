@@ -37,7 +37,7 @@ export default {
     'H.TT.......TT.....ssss.......TT.....TT.H', // 23
     'H.................ssss.................H', // 24
     'H.................ssss.................H', // 25
-    '##################XXXX##################', // 26 XXXX 外牆大門（城外還沒開放）
+    '##################XXXX##################', // 26 XXXX 外牆大門（往城外）
     '##################XXXX##################', // 27
   ],
   // 戶外地面：共用字元換顏色（COLORS 的名稱，[一般, 交錯]）與拼貼圖（還沒有圖時畫色塊）
@@ -69,11 +69,12 @@ export default {
   },
   doors: {
     O: { to: 'hall', spawn: 'from_courtyard', label: '大廳', sprite: 'gate_main', under: 'wall' },
-    X: { locked: '城外還沒開放，先在外庭走走吧。', label: '城外', sprite: 'gate_outer', under: 'wall' },
+    X: { to: 'outside', spawn: 'from_courtyard', label: '城外', sprite: 'gate_outer', under: 'wall' },
   },
   spawns: {
     start: [19, 4],
     from_hall: [19, 3],
+    from_outside: [19, 24],
   },
   spots: [
     { action: 'water_plants', x: 32, y: 10, facing: 'up' },
@@ -103,6 +104,6 @@ export default {
     { x: 27.5, y: 12.3, text: '水井' },
     { x: 19.5, y: 12.3, text: '噴泉' },
     { x: 33.5, y: 16.3, text: '花圃' },
-    { x: 19.5, y: 25.2, text: '外牆大門（城外未開放）' },
+    { x: 19.5, y: 25.2, text: '外牆大門（往城外）' },
   ],
 };
