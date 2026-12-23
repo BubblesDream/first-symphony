@@ -122,6 +122,11 @@ python3 -m http.server 8000
 - 測試：`hall.html?seed=1` 固定抽選結果，`?debug=1` 顯示不能走的格子、演出點與 NPC 狀態，`?date=2026-12-25` 假裝今天是幾號（測試節日裝飾）。
 - 節日裝飾：聖誕節（12/20～12/26）、跨年（12/31～1/2）、農曆新年（除夕到元宵）、萬聖節（10/25～10/31）會自動掛燈串、燈籠或換盆栽，聖誕節外庭會下雪。日期與農曆新年對照表在 `assets/js/castle/festival.js`。
 - 房間地圖與演出點在 `assets/js/castle/rooms/`。
+- 加歌（公會歌播放器與演奏室合奏）：不用改程式，在 `assets/audio/castle/songs.json` 加一筆 `{ "title": "曲名", "file": "整首.mp3", "ensemble": "資料夾名", "parts": [六個樂器名稱] }`。
+  - 整首：放 `assets/audio/castle/<file>`，給公會歌播放器播（不填 `file` 就只用在合奏）。
+  - 合奏：放 `assets/audio/castle/ensemble/<ensemble>/part1.mp3`～`part6.mp3`，六個聲部要從頭對齊、長度一樣（不填 `ensemble` 就只當公會歌）。有 MIDI（第 1～6 軌是聲部）可以用 `python tools/castle_stems.py` 拆。
+  - 樂器名稱要是 `assets/js/castle/props.js` 認得的樂器（例如 魯特琴、曼陀林、大提琴、長笛、小提琴、定音鼓、蕭姆管、木琴）。
+  - 加完執行 `node tools/check_castle.mjs`，會列出缺哪些檔案。
 
 ## 素材與更新流程
 
