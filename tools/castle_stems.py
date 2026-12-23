@@ -8,11 +8,12 @@
 用法：
   python tools/castle_stems.py --fluidsynth <fluidsynth.exe> --soundfont <GeneralUser-GS.sf2>
 
-讀 docs/素材/公會歌/guild_song_<n>.mid（第 0 軌是速度，第 1～6 軌是聲部），
-輸出 assets/audio/castle/ensemble/guild_song_<n>/part<k>.mp3（k = 1～6）。
+讀 docs/素材/公會歌/<ensemble>.mid（第 0 軌是速度，第 1～6 軌是聲部；<ensemble> 是歌單 songs.json 裡的名稱），
+輸出 assets/audio/castle/ensemble/<ensemble>/part<k>.mp3（k = 1～6）。
 每個聲部都補靜音到整首的長度，網頁同時開始播放就會對齊。
 """
 import argparse
+import json
 import shutil
 import struct
 import subprocess
@@ -24,7 +25,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'docs' / '素材' / '公會歌'
 OUT = ROOT / 'assets' / 'audio' / 'castle' / 'ensemble'
-SONGS = ['guild_song_1', 'guild_song_2']
+# 要拆的曲目：歌單 assets/audio/castle/songs.json 裡有 ensemble 的每一首（MIDI 檔名＝ensemble 名稱）
+SONG_LIST = ROOT / 'assets' / 'audio' / 'castle' / 'songs.json'
+SONGS = [s['ensemble'] for s in json.loads(SONG_LIST.read_text(encoding='utf-8')) if s.get('ensemble')]
 BITRATE = '48k'  # 單聲道 48 kbps：一首 2 分鐘的聲部約 0.7 MB
 
 
