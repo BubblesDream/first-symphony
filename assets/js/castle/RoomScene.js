@@ -14,7 +14,8 @@ import { Critter } from './critter.js';
 import { Groups } from './groups.js';
 import { Ensemble } from './ensemble.js';
 import { drawAmbience } from './ambience.js';
-import { renderCard } from './card.js';
+import { renderCard, drawPhoto } from './card.js';
+import { todayKey } from './fortune.js';
 import * as sources from './sources/index.js';
 import { furnitureTiles, furnitureReach } from './interaction.js';
 import { TapMove } from './tapMove.js';
@@ -386,6 +387,33 @@ export class RoomScene extends Phaser.Scene {
         },
       });
     }
+  }
+
+  /** 合照：把目前的遊戲畫面拍下來，做成紀念卡（列出這個房間的成員） */
+  takePhoto() {
+    const { card, dialog, toast } = this.ctx.ui;
+    if (this.leaving || card.isOpen) return;
+    dialog.close();
+    const roomName = this.room.name;
+    const names = this.npcs.map((npc) => npc.data.nickname).filter(Boolean);
+    const date = new Date();
+    this.prompt.setVisible(false); // 頭上的互動提示不要拍進去
+    this.game.renderer.snapshot((image) => {
+      if (this.leaving) return;
+      if (!(image instanceof HTMLImageElement)) {
+        toast('拍照失敗，請再試一次。');
+        return;
+      }
+      card.open({
+        filename: `castle-photo-${todayKey(date)}.png`,
+        build: (name) => renderCard({
+          kicker: '虛擬公會城堡｜合照', title: roomName,
+          art: (ctx, x, y, w, h) => drawPhoto(ctx, image, x, y, w, h), artHeight: 500,
+          rows: [{ label: '在場成員', value: names.length ? names.join('、') : '（這次只有你）' }],
+          name, date: todayKey(date),
+        }),
+      });
+    });
   }
 
   /** 文字與隨機句、樂器提示由場景處理，其他內容交給來源。 */

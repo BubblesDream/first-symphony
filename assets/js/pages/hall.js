@@ -89,6 +89,10 @@ async function main() {
     dialog: castle.dialog,
   });
   actButton.addEventListener('click', () => castle.pressInteract());
+  const photoButton = document.getElementById('castle-photo');
+  photoButton.addEventListener('click', () => castle.takePhoto());
+  document.getElementById('castle-bar-photo').addEventListener('click', () => castle.takePhoto());
+  photoButton.hidden = false;
   enterButton.hidden = false;
 }
 
