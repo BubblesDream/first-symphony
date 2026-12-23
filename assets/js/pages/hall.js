@@ -1,9 +1,10 @@
 // 虛擬公會城堡頁：讀資料 → 啟動遊戲。
 // 網址參數（測試用）：?seed=123 固定抽選結果、?npcs=40 指定人數、?debug=1 顯示除錯圖層、?noart=1 不用圖片（只畫色塊）、
-//   ?hour=21 假裝現在是幾點（測試時間氛圍）
+//   ?hour=21 假裝現在是幾點（測試時間氛圍）、?date=2026-12-25 假裝今天是幾號（測試節日裝飾）
 import { initLayout } from '../layout.js';
 import { loadTable } from '../data.js';
 import { createMusicPlayer } from '../castle/music.js';
+import { parseTestDate } from '../castle/festival.js';
 
 initLayout();
 // 公會歌和遊戲各自獨立：遊戲載入失敗也能聽歌
@@ -64,6 +65,7 @@ async function main() {
     seed: num('seed'),
     npcs: num('npcs'),
     hour: num('hour'),
+    date: parseTestDate(params.get('date')),
     debug: params.get('debug') === '1',
     noArt: params.get('noart') === '1',
     onRoomChange: (name) => {

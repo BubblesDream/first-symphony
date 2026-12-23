@@ -14,6 +14,7 @@ import { Critter } from './critter.js';
 import { Groups } from './groups.js';
 import { Ensemble } from './ensemble.js';
 import { drawAmbience } from './ambience.js';
+import { drawFestival } from './festival.js';
 import { renderCard, drawPhoto } from './card.js';
 import { todayKey } from './fortune.js';
 import * as sources from './sources/index.js';
@@ -49,6 +50,7 @@ export class RoomScene extends Phaser.Scene {
     this.physics.world.setBounds(0, 0, width, height);
 
     this.artReport = new RoomView(this, this.grid, this.room).draw();
+    drawFestival(this, this.grid, this.room, this.ctx.festival); // 節日裝飾（沒有節日就不畫）
     this.buildColliders();
 
     // 訪客
@@ -137,6 +139,10 @@ export class RoomScene extends Phaser.Scene {
     });
 
     this.ctx.ui.setRoomName(this.room.name);
+    if (this.ctx.festival && !this.ctx.festivalGreeted) {
+      this.ctx.festivalGreeted = true; // 一次遊玩只打招呼一次
+      this.time.delayedCall(600, () => this.ctx.ui.toast(this.ctx.festival.greeting));
+    }
     this.ctx.ui.setAction({ label: '互動', enabled: false });
     if (this.ctx.debug) drawDebug(this);
   }

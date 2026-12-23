@@ -6,11 +6,12 @@ import { ROOMS, OPEN_ROOMS } from './rooms/index.js';
 import { RoomScene } from './RoomScene.js';
 import { createDialog, createToast } from './dialog.js';
 import { createCardPanel } from './card.js';
+import { festivalOn } from './festival.js';
 
 /**
  * stage：放遊戲畫布的元素（要能取得焦點，鍵盤只在它取得焦點時作用）
  * data：{ members, looks, lines, history, updates }
- * options：{ seed, npcs, hour, debug, noArt, onRoomChange, onAction, isGameMode }
+ * options：{ seed, npcs, hour, date, debug, noArt, onRoomChange, onAction, isGameMode }
  *   onAction({ label, enabled })：操作列的「互動」按鈕要顯示什麼（有變才呼叫）
  *   isGameMode()：是否在遊戲模式（遊戲畫面改成依螢幕比例）
  * 回傳 { game, fit(), pressInteract() }
@@ -36,6 +37,7 @@ export function startCastle(stage, data, options = {}) {
     history: data.history || [], // 圖書館的公會歷史展示櫃
     updates: data.updates || [], // 大廳公告板
     hour: Number.isInteger(options.hour) ? options.hour : undefined, // 測試時間氛圍用
+    festival: festivalOn(options.date instanceof Date ? options.date : new Date()), // 節日裝飾（?date= 可測試）
     rng,
     debug: Boolean(options.debug),
     ui: {
