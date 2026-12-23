@@ -14,6 +14,7 @@ import courtyard from './courtyard.js';
 import guest from './guest.js';
 import library from './library.js';
 import observatory from './observatory.js';
+import outside from './outside.js';
 
 export function normalizeRoom(room) {
   const spots = [...(room.spots || [])];
@@ -25,10 +26,10 @@ export function normalizeRoom(room) {
   return { ...room, spots, groups };
 }
 
-export const ROOMS = Object.fromEntries(Object.entries({ hall, music, tavern, training, forge, courtyard, guest, library, observatory })
+export const ROOMS = Object.fromEntries(Object.entries({ hall, music, tavern, training, forge, courtyard, guest, library, observatory, outside })
   .map(([id, room]) => [id, normalizeRoom(room)]));
 
 /** 目前開放、會分配 NPC 的房間（依序） */
-export const OPEN_ROOMS = ['hall', 'music', 'tavern', 'training', 'forge', 'courtyard', 'guest', 'library', 'observatory'];
+export const OPEN_ROOMS = ['hall', 'music', 'tavern', 'training', 'forge', 'courtyard', 'guest', 'library', 'observatory', 'outside'];
 
 export const START_ROOM = 'hall';
