@@ -16,6 +16,21 @@ function wrap(ctx, text, width) {
   return lines;
 }
 
+/** 合照：把遊戲畫面等比例縮放、置中放進圖區，外面加一圈白邊與細框 */
+export function drawPhoto(ctx, image, x, y, w, h) {
+  const scale = Math.min(w / image.width, h / image.height);
+  const dw = Math.round(image.width * scale);
+  const dh = Math.round(image.height * scale);
+  const dx = Math.round(x + (w - dw) / 2);
+  const dy = Math.round(y + (h - dh) / 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(dx - 12, dy - 12, dw + 24, dh + 24);
+  ctx.imageSmoothingEnabled = false; // 像素風格：放大縮小都不要糊
+  ctx.drawImage(image, dx, dy, dw, dh);
+  ctx.strokeStyle = '#dccfb9';
+  ctx.strokeRect(dx - 12, dy - 12, dw + 24, dh + 24);
+}
+
 export function drawCard(spec) {
   const canvas = document.createElement('canvas');
   canvas.width = 1080;

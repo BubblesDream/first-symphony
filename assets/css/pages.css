@@ -1555,3 +1555,13 @@ html.castle-gaming body {
   max-width: var(--measure);
   color: var(--c-ink-soft);
 }
+
+/* 拍合照（城堡頁）：一般版面放在「全螢幕遊玩」旁邊；遊戲模式放在操作列 */
+.castle__controls .castle__photo {
+  margin-left: auto;
+}
+
+.castle-bar__photo {
+  flex: 0 0 auto;
+  min-height: 3rem;
+}

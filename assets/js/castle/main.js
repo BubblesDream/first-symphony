@@ -103,6 +103,11 @@ export function startCastle(stage, data, options = {}) {
     game,
     fit,
     dialog: ctx.ui.dialog.element,
+    /** 「拍合照」按鈕：目前的房間存成紀念卡 */
+    takePhoto() {
+      const scene = game.scene.getScene('room');
+      if (scene?.sys.isActive()) scene.takePhoto();
+    },
     /** 操作列的「互動」按鈕：等於按 E */
     pressInteract() {
       const scene = game.scene.getScene('room');

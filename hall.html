@@ -41,6 +41,7 @@
       <p class="castle__notice">城堡整修中：9 間房都可以逛，也能和家具互動。角色外觀與台詞多為<strong>示範資料</strong>，之後會換成成員提供的內容。公會成員可以到<a href="doll.html">捏娃娃</a>捏自己的角色。</p>
       <div class="castle__controls">
         <div class="castle__music" id="castle-music" aria-label="公會歌"></div>
+        <button type="button" class="btn castle__photo" id="castle-photo" hidden>拍合照</button>
         <button type="button" class="btn castle__enter" id="castle-enter" hidden>全螢幕遊玩</button>
       </div>
       <!-- 遊戲區：按「全螢幕遊玩」後整塊蓋滿螢幕（遊戲模式），下方或右側出現操作列 -->
@@ -56,6 +57,7 @@
           </div>
           <div class="castle-bar__buttons" id="castle-bar-buttons">
             <button type="button" class="castle-bar__act" id="castle-act" disabled>互動</button>
+            <button type="button" class="btn castle-bar__photo" id="castle-bar-photo">拍合照</button>
           </div>
         </div>
         <button type="button" class="castle__exit" id="castle-exit" hidden>✕ 離開</button>
@@ -71,6 +73,7 @@
           <li>走進門口或樓梯：換房間；按右上角「✕ 離開」回到網頁</li>
           <li>觀星台：望遠鏡看今天的月亮、星圖每天抽一張牌，都可以存成圖片</li>
           <li>鍛造工坊的鐵砧：隨機打造一把武器，可以存成圖片</li>
+          <li>「拍合照」：把目前的房間和在場成員存成一張紀念卡</li>
         </ul>
         <ul class="castle__help-keys">
           <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向鍵：移動</li>
@@ -82,6 +85,7 @@
           <li>走進門口或樓梯：換房間</li>
           <li>觀星台：望遠鏡看今天的月亮、星圖每天抽一張牌，都可以存成圖片</li>
           <li>鍛造工坊的鐵砧：隨機打造一把武器，可以存成圖片</li>
+          <li>「拍合照」：把目前的房間和在場成員存成一張紀念卡</li>
         </ul>
         <p>每次重新整理頁面，城堡裡的成員都會重新抽選。</p>
       </div>
