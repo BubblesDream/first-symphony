@@ -128,6 +128,10 @@ python3 -m http.server 8000
   - 樂器名稱要是 `assets/js/castle/props.js` 認得的樂器（例如 魯特琴、曼陀林、大提琴、長笛、小提琴、定音鼓、蕭姆管、木琴）。
   - 加完執行 `node tools/check_castle.mjs`，會列出缺哪些檔案。
 
+## 首頁靜態內容（給搜尋引擎看）
+
+`index.html` 的「關於」區塊是靜態 HTML，程式跑完也會留在頁面上。其中成員名單、影片紀錄、最近更新由資料產生：改了 `data/members.json`、`data/videos.json` 或 `data/updates.json` 之後，執行 `python tools/home_static.py` 更新（`--check` 只檢查是不是最新）。
+
 ## 素材與更新流程
 
 網站圖片（成員頭像、造型、橫幅、故事配圖、相簿照片）放在 Google 雲端硬碟的「管理員專用」資料夾。GitHub Action 每天自動把圖片轉成 WebP，有變更就開一個 Pull Request，管理員確認後合併，網站幾分鐘內更新。
