@@ -1587,3 +1587,18 @@ html.castle-gaming body {
   flex: 0 0 auto;
   min-height: 3rem;
 }
+
+/* 首頁「關於」的成員名單：橫排換行，職稱小字 */
+.home-about__members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+
+.home-about__role {
+  margin-left: 0.3em;
+  font-size: var(--fs-xs);
+  color: var(--c-ink-faint);
+}
